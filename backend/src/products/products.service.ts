@@ -1,20 +1,45 @@
 
-import { Injectable, NotFoundException } from '@nestjs/common';
+import {
+  Injectable,
+  NotFoundException,
+  OnModuleInit,
+} from '@nestjs/common';
+
+import { InjectRepository } from '@nestjs/typeorm';
+import { Repository } from 'typeorm';
+
+import { Product } from './product.entity';
+import { CreateProductDto } from './dto/create-product.dto';
+import { UpdateProductDto } from './dto/update-product.dto';
 
 @Injectable()
-export class ProductsService {
-  private products = [
-    { id: 1, name: 'Cappuccino', price: 450, category: 'Coffee' },
-    { id: 2, name: 'Latte', price: 500, category: 'Coffee' },
-    { id: 3, name: 'Chocolate Cake', price: 650, category: 'Dessert' },
-  ];
+export class ProductsService implements OnModuleInit {
+  constructor(
+    @InjectRepository(Product)
+    private readonly productRepository: Repository<Product>,
+  ) {}
 
-  findAll() {
-    return this.products;
+  async onModuleInit() {
+    const count = await this.productRepository.count();
+
+    if (count === 0) {
+      const sampleProducts = [
+        { name: 'Cappuccino', price: 450, category: 'Coffee' },
+        { name: 'Latte', price: 500, category: 'Coffee' },
+        { name: 'Chocolate Cake', price: 650, category: 'Dessert' },
+      ];
+
+      await this.productRepository.save(sampleProducts);
+      console.log('Sample products added successfully');
+    }
   }
 
-  findOne(id: number) {
-    const product = this.products.find(p => p.id === id);
+  findAll() {
+    return this.productRepository.find();
+  }
+
+  async findOne(id: number) {
+    const product = await this.productRepository.findOneBy({ id });
 
     if (!product) {
       throw new NotFoundException('Product not found');
@@ -23,25 +48,26 @@ export class ProductsService {
     return product;
   }
 
-  create(product: { name: string; price: number; category: string }) {
-    const newProduct = {
-      id: Math.max(0, ...this.products.map(p => p.id)) + 1,
-      ...product,
-    };
-
-    this.products.push(newProduct);
-    return newProduct;
+  async create(data: CreateProductDto) {
+    const product = this.productRepository.create(data);
+    return this.productRepository.save(product);
   }
 
-  update(id: number, data: Partial<{ name: string; price: number; category: string }>) {
-    const product = this.findOne(id);
+  async update(id: number, data: UpdateProductDto) {
+    const product = await this.findOne(id);
+
     Object.assign(product, data);
-    return product;
+
+    return this.productRepository.save(product);
   }
 
-  remove(id: number) {
-    this.findOne(id);
-    this.products = this.products.filter(p => p.id !== id);
-    return { message: 'Product deleted successfully' };
+  async remove(id: number) {
+    const product = await this.findOne(id);
+
+    await this.productRepository.remove(product);
+
+    return {
+      message: 'Product deleted successfully',
+    };
   }
 }

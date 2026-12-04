@@ -11,11 +11,23 @@ import {
   UseInterceptors,
 } from '@nestjs/common';
 
+import {
+  ApiTags,
+  ApiOperation,
+  ApiResponse,
+  ApiBearerAuth,
+} from '@nestjs/swagger';
+
 import { ProductsService } from './products.service';
+import { CreateProductDto } from './dto/create-product.dto';
+import { UpdateProductDto } from './dto/update-product.dto';
+
 import { AuthGuard } from '../common/auth.guard';
 import { PositiveNumberPipe } from '../common/positive-number.pipe';
 import { LoggingInterceptor } from '../common/logging.interceptor';
 
+@ApiTags('Products')
+@ApiBearerAuth()
 @Controller('products')
 @UseGuards(AuthGuard)
 @UseInterceptors(LoggingInterceptor)
@@ -23,30 +35,44 @@ export class ProductsController {
   constructor(private readonly productsService: ProductsService) {}
 
   @Get()
+  @ApiOperation({ summary: 'Get all products' })
+  @ApiResponse({ status: 200, description: 'Products retrieved successfully' })
   findAll() {
     return this.productsService.findAll();
   }
 
   @Get(':id')
+  @ApiOperation({ summary: 'Get a product by ID' })
+  @ApiResponse({ status: 200, description: 'Product found' })
+  @ApiResponse({ status: 404, description: 'Product not found' })
   findOne(@Param('id', PositiveNumberPipe) id: number) {
     return this.productsService.findOne(id);
   }
 
   @Post()
-  create(@Body() product: { name: string; price: number; category: string }) {
+  @ApiOperation({ summary: 'Create a new product' })
+  @ApiResponse({ status: 201, description: 'Product created successfully' })
+  @ApiResponse({ status: 400, description: 'Invalid product data' })
+  create(@Body() product: CreateProductDto) {
     return this.productsService.create(product);
   }
 
   @Put(':id')
+  @ApiOperation({ summary: 'Update an existing product' })
+  @ApiResponse({ status: 200, description: 'Product updated successfully' })
+  @ApiResponse({ status: 404, description: 'Product not found' })
   update(
-    @Param('id') id: string,
-    @Body() data: { name?: string; price?: number; category?: string },
+    @Param('id', PositiveNumberPipe) id: number,
+    @Body() data: UpdateProductDto,
   ) {
-    return this.productsService.update(Number(id), data);
+    return this.productsService.update(id, data);
   }
 
   @Delete(':id')
-  remove(@Param('id') id: string) {
-    return this.productsService.remove(Number(id));
+  @ApiOperation({ summary: 'Delete a product' })
+  @ApiResponse({ status: 200, description: 'Product deleted successfully' })
+  @ApiResponse({ status: 404, description: 'Product not found' })
+  remove(@Param('id', PositiveNumberPipe) id: number) {
+    return this.productsService.remove(id);
   }
 }
