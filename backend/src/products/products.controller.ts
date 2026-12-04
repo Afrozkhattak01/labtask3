@@ -7,12 +7,18 @@ import {
   Delete,
   Body,
   Param,
-  ParseIntPipe,
+  UseGuards,
+  UseInterceptors,
 } from '@nestjs/common';
 
 import { ProductsService } from './products.service';
+import { AuthGuard } from '../common/auth.guard';
+import { PositiveNumberPipe } from '../common/positive-number.pipe';
+import { LoggingInterceptor } from '../common/logging.interceptor';
 
 @Controller('products')
+@UseGuards(AuthGuard)
+@UseInterceptors(LoggingInterceptor)
 export class ProductsController {
   constructor(private readonly productsService: ProductsService) {}
 
@@ -22,7 +28,7 @@ export class ProductsController {
   }
 
   @Get(':id')
-  findOne(@Param('id', ParseIntPipe) id: number) {
+  findOne(@Param('id', PositiveNumberPipe) id: number) {
     return this.productsService.findOne(id);
   }
 
@@ -33,14 +39,14 @@ export class ProductsController {
 
   @Put(':id')
   update(
-    @Param('id', ParseIntPipe) id: number,
+    @Param('id') id: string,
     @Body() data: { name?: string; price?: number; category?: string },
   ) {
-    return this.productsService.update(id, data);
+    return this.productsService.update(Number(id), data);
   }
 
   @Delete(':id')
-  remove(@Param('id', ParseIntPipe) id: number) {
-    return this.productsService.remove(id);
+  remove(@Param('id') id: string) {
+    return this.productsService.remove(Number(id));
   }
 }
