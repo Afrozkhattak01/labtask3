@@ -19,6 +19,9 @@ export class User {
   @Column({ length: 255 })
   passwordHash: string;
 
+  @Column({ type: 'varchar', length: 20, default: 'customer' })
+  role: 'customer' | 'admin';
+
   @CreateDateColumn()
   createdAt: Date;
 }

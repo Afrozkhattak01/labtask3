@@ -16,6 +16,21 @@ export class OrdersService {
     private readonly productRepository: Repository<Product>,
   ) {}
 
+  findAll() {
+    return this.orderRepository.find({
+      relations: { items: true },
+      order: { id: 'DESC', items: { id: 'ASC' } },
+    });
+  }
+
+  findForUser(userId: number) {
+    return this.orderRepository.find({
+      where: { userId },
+      relations: { items: true },
+      order: { id: 'DESC', items: { id: 'ASC' } },
+    });
+  }
+
   async create(data: CreateOrderDto, user: User | null) {
     const products = await this.productRepository.findBy({
       id: In(data.items.map((item) => item.productId)),

@@ -1,7 +1,16 @@
-import { Body, Controller, Headers, Post } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Get,
+  Headers,
+  Post,
+  UseGuards,
+} from '@nestjs/common';
 import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
 
 import { AuthService } from '../auth/auth.service';
+import { User } from '../auth/user.entity';
+import { AdminGuard, AuthGuard, CurrentUser } from '../common/auth.guard';
 import { CreateOrderDto } from './dto/create-order.dto';
 import { OrdersService } from './orders.service';
 
@@ -12,6 +21,22 @@ export class OrdersController {
     private readonly ordersService: OrdersService,
     private readonly authService: AuthService,
   ) {}
+
+  @Get()
+  @UseGuards(AdminGuard)
+  @ApiBearerAuth()
+  @ApiOperation({ summary: 'Get every order (admin only)' })
+  findAll() {
+    return this.ordersService.findAll();
+  }
+
+  @Get('mine')
+  @UseGuards(AuthGuard)
+  @ApiBearerAuth()
+  @ApiOperation({ summary: "Get the logged-in user's orders" })
+  findMine(@CurrentUser() user: User) {
+    return this.ordersService.findForUser(user.id);
+  }
 
   @Post()
   @ApiBearerAuth()

@@ -1,4 +1,5 @@
 import {
+  BadRequestException,
   ConflictException,
   Injectable,
   UnauthorizedException,
@@ -11,10 +12,12 @@ import {
   timingSafeEqual,
 } from 'node:crypto';
 import { promisify } from 'node:util';
-import { MoreThan, QueryFailedError, Repository } from 'typeorm';
+import { MoreThan, Not, QueryFailedError, Repository } from 'typeorm';
 
+import { ChangePasswordDto } from './dto/change-password.dto';
 import { LoginDto } from './dto/login.dto';
 import { SignupDto } from './dto/signup.dto';
+import { UpdateProfileDto } from './dto/update-profile.dto';
 import { Session } from './session.entity';
 import { User } from './user.entity';
 
@@ -32,15 +35,16 @@ export class AuthService {
   ) {}
 
   async signup(data: SignupDto) {
-    const salt = randomBytes(16).toString('hex');
-    const hash = await scrypt(data.password, salt, 64);
+    const passwordHash = await this.hashPassword(data.password);
 
     try {
-      const user = await this.userRepository.save({
-        name: data.name,
-        email: data.email.toLowerCase(),
-        passwordHash: `${salt}:${hash.toString('hex')}`,
-      });
+      const user = await this.userRepository.save(
+        this.userRepository.create({
+          name: data.name,
+          email: data.email.toLowerCase(),
+          passwordHash,
+        }),
+      );
       return await this.createSession(user);
     } catch (error) {
       if (
@@ -96,6 +100,36 @@ export class AuthService {
     return session.user;
   }
 
+  /** The parts of a user that are safe to send to the browser. */
+  toProfile({ id, name, email, role }: User) {
+    return { id, name, email, role };
+  }
+
+  async updateProfile(user: User, { name }: UpdateProfileDto) {
+    await this.userRepository.update(user.id, { name });
+    return this.toProfile({ ...user, name });
+  }
+
+  async changePassword(
+    user: User,
+    data: ChangePasswordDto,
+    authorization: string,
+  ) {
+    if (!(await this.passwordMatches(data.currentPassword, user))) {
+      throw new BadRequestException('Your current password is not correct');
+    }
+
+    await this.userRepository.update(user.id, {
+      passwordHash: await this.hashPassword(data.newPassword),
+    });
+    // Anyone else who was logged in to this account has to log in again.
+    await this.sessionRepository.delete({
+      userId: user.id,
+      tokenHash: Not(this.hashToken(this.readToken(authorization)!)),
+    });
+    return { message: 'Password changed successfully' };
+  }
+
   private async createSession(user: User) {
     const token = randomBytes(32).toString('hex');
     await this.sessionRepository.insert({
@@ -103,7 +137,13 @@ export class AuthService {
       userId: user.id,
       expiresAt: new Date(Date.now() + SESSION_DAYS * 24 * 60 * 60 * 1000),
     });
-    return { token, user: { id: user.id, name: user.name, email: user.email } };
+    return { token, user: this.toProfile(user) };
+  }
+
+  private async hashPassword(password: string) {
+    const salt = randomBytes(16).toString('hex');
+    const hash = await scrypt(password, salt, 64);
+    return `${salt}:${hash.toString('hex')}`;
   }
 
   private async passwordMatches(password: string, user: User) {
