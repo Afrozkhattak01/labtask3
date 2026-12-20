@@ -8,6 +8,9 @@ import { HttpExceptionFilter } from './common/http-exception.filter';
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
 
+  // The store page is opened as a file or from another port, so it is cross-origin.
+  app.enableCors();
+
   app.useGlobalPipes(
     new ValidationPipe({
       whitelist: true,
@@ -20,7 +23,7 @@ async function bootstrap() {
 
   const config = new DocumentBuilder()
     .setTitle('Brew & Bean API')
-    .setDescription('Product Management API using NestJS and PostgreSQL')
+    .setDescription('Online store API using NestJS and PostgreSQL')
     .setVersion('1.0')
     .addBearerAuth()
     .build();

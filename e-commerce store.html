@@ -224,7 +224,11 @@
                     </li>
                 </ul>
 
-                <div class="d-flex gap-2 pb-2 pb-lg-0">
+                <div class="pb-2 pb-lg-0" id="nav-user" hidden>
+                    <span class="text-white me-2" id="nav-user-name"></span>
+                    <button type="button" class="btn btn-outline-light" id="logout">Log out</button>
+                </div>
+                <div class="pb-2 pb-lg-0" id="nav-guest">
                     <a href="#login" class="btn btn-outline-light">Log in</a>
                     <a href="#signup" class="btn btn-amber">Sign up</a>
                 </div>
@@ -274,104 +278,8 @@
                 <a href="#cart" class="btn btn-outline-dark">View cart<span class="nav-count">0</span></a>
             </div>
 
-            <div class="row g-4">
-            <div class="col-sm-6 col-lg-4">
-                <article class="card h-100 border-0 shadow-sm">
-                    <div class="ratio ratio-4x3">
-                        <div class="product-art" style="background:#fde9c9" aria-hidden="true">☕</div>
-                    </div>
-                    <div class="card-body d-flex flex-column">
-                        <h3 class="h5 mb-1">Stoneware Mug Pair</h3>
-                        <p class="stars small mb-2" aria-label="5 out of 5 stars">★★★★★ <span class="text-secondary">(31)</span></p>
-                        <p class="text-secondary small">Two 350 ml mugs, dishwasher safe.</p>
-                        <div class="d-flex justify-content-between align-items-center mt-auto pt-2">
-                            <span class="h5 mb-0">$18</span>
-                            <a href="#cart" class="btn btn-amber">Add to cart</a>
-                        </div>
-                    </div>
-                </article>
-            </div>
-            <div class="col-sm-6 col-lg-4">
-                <article class="card h-100 border-0 shadow-sm">
-                    <div class="ratio ratio-4x3">
-                        <div class="product-art" style="background:#dbe7f3" aria-hidden="true">⚙️</div>
-                    </div>
-                    <div class="card-body d-flex flex-column">
-                        <h3 class="h5 mb-1">Burr Coffee Grinder</h3>
-                        <p class="stars small mb-2" aria-label="5 out of 5 stars">★★★★★ <span class="text-secondary">(54)</span></p>
-                        <p class="text-secondary small">Conical burrs with 15 grind settings.</p>
-                        <div class="d-flex justify-content-between align-items-center mt-auto pt-2">
-                            <span class="h5 mb-0">$65</span>
-                            <a href="#cart" class="btn btn-amber">Add to cart</a>
-                        </div>
-                    </div>
-                </article>
-            </div>
-            <div class="col-sm-6 col-lg-4">
-                <article class="card h-100 border-0 shadow-sm">
-                    <div class="ratio ratio-4x3">
-                        <div class="product-art" style="background:#e3efe0" aria-hidden="true">🫖</div>
-                    </div>
-                    <div class="card-body d-flex flex-column">
-                        <h3 class="h5 mb-1">Gooseneck Kettle</h3>
-                        <p class="stars small mb-2" aria-label="5 out of 5 stars">★★★★★ <span class="text-secondary">(38)</span></p>
-                        <p class="text-secondary small">Steady pour, 1 L stainless steel.</p>
-                        <div class="d-flex justify-content-between align-items-center mt-auto pt-2">
-                            <span class="h5 mb-0">$59</span>
-                            <a href="#cart" class="btn btn-amber">Add to cart</a>
-                        </div>
-                    </div>
-                </article>
-            </div>
-            <div class="col-sm-6 col-lg-4">
-                <article class="card h-100 border-0 shadow-sm">
-                    <div class="ratio ratio-4x3">
-                        <div class="product-art" style="background:#f1dcd6" aria-hidden="true">🫘</div>
-                    </div>
-                    <div class="card-body d-flex flex-column">
-                        <h3 class="h5 mb-1">Single-Origin Beans</h3>
-                        <p class="stars small mb-2" aria-label="5 out of 5 stars">★★★★★ <span class="text-secondary">(67)</span></p>
-                        <p class="text-secondary small">1 kg of whole beans, roasted weekly.</p>
-                        <div class="d-flex justify-content-between align-items-center mt-auto pt-2">
-                            <span class="h5 mb-0">$24</span>
-                            <a href="#cart" class="btn btn-amber">Add to cart</a>
-                        </div>
-                    </div>
-                </article>
-            </div>
-            <div class="col-sm-6 col-lg-4">
-                <article class="card h-100 border-0 shadow-sm">
-                    <div class="ratio ratio-4x3">
-                        <div class="product-art" style="background:#e6e0f2" aria-hidden="true">🥤</div>
-                    </div>
-                    <div class="card-body d-flex flex-column">
-                        <h3 class="h5 mb-1">Insulated Tumbler</h3>
-                        <p class="stars small mb-2" aria-label="4 out of 5 stars">★★★★☆ <span class="text-secondary">(22)</span></p>
-                        <p class="text-secondary small">Keeps drinks hot for eight hours.</p>
-                        <div class="d-flex justify-content-between align-items-center mt-auto pt-2">
-                            <span class="h5 mb-0">$28</span>
-                            <a href="#cart" class="btn btn-amber">Add to cart</a>
-                        </div>
-                    </div>
-                </article>
-            </div>
-            <div class="col-sm-6 col-lg-4">
-                <article class="card h-100 border-0 shadow-sm">
-                    <div class="ratio ratio-4x3">
-                        <div class="product-art" style="background:#f3efd4" aria-hidden="true">📄</div>
-                    </div>
-                    <div class="card-body d-flex flex-column">
-                        <h3 class="h5 mb-1">Paper Filters</h3>
-                        <p class="stars small mb-2" aria-label="5 out of 5 stars">★★★★★ <span class="text-secondary">(19)</span></p>
-                        <p class="text-secondary small">200 cone filters, size 02.</p>
-                        <div class="d-flex justify-content-between align-items-center mt-auto pt-2">
-                            <span class="h5 mb-0">$9</span>
-                            <a href="#cart" class="btn btn-amber">Add to cart</a>
-                        </div>
-                    </div>
-                </article>
-            </div>
-            </div>
+            <div class="alert alert-warning" id="store-error" role="alert" hidden></div>
+            <div class="row g-4" id="product-list"></div>
 
         </div>
     </section>
@@ -386,26 +294,24 @@
 
                 <div class="col-lg-4">
 
-                    <div class="display-4 fw-bold serif">4.7</div>
-                    <p class="stars fs-4 mb-0" aria-label="4.7 out of 5 stars">★★★★★</p>
-                    <p class="text-secondary">Based on 128 reviews</p>
+                    <div class="display-4 fw-bold serif" id="rev-average">–</div>
+                    <p class="stars fs-4 mb-0" id="rev-stars"></p>
+                    <p class="text-secondary" id="rev-count"></p>
 
-                    <div class="small">
-                        <div class="d-flex align-items-center gap-2 mb-1"><span>5★</span><div class="progress flex-fill"><div class="progress-bar" role="progressbar" style="width:82%" aria-valuenow="82" aria-valuemin="0" aria-valuemax="100"></div></div><span>82%</span></div>
-                        <div class="d-flex align-items-center gap-2 mb-1"><span>4★</span><div class="progress flex-fill"><div class="progress-bar" role="progressbar" style="width:12%" aria-valuenow="12" aria-valuemin="0" aria-valuemax="100"></div></div><span>12%</span></div>
-                        <div class="d-flex align-items-center gap-2 mb-1"><span>3★</span><div class="progress flex-fill"><div class="progress-bar" role="progressbar" style="width:4%" aria-valuenow="4" aria-valuemin="0" aria-valuemax="100"></div></div><span>4%</span></div>
-                        <div class="d-flex align-items-center gap-2 mb-1"><span>2★</span><div class="progress flex-fill"><div class="progress-bar" role="progressbar" style="width:1%" aria-valuenow="1" aria-valuemin="0" aria-valuemax="100"></div></div><span>1%</span></div>
-                        <div class="d-flex align-items-center gap-2"><span>1★</span><div class="progress flex-fill"><div class="progress-bar" role="progressbar" style="width:1%" aria-valuenow="1" aria-valuemin="0" aria-valuemax="100"></div></div><span>1%</span></div>
-                    </div>
+                    <div class="small" id="rev-bars"></div>
 
                     <hr class="my-4">
 
                     <h3 class="h5">Write a review</h3>
 
-                    <form action="#review-thanks" method="get">
+                    <form id="review-form">
                         <div class="mb-2">
                             <label for="rev-name" class="form-label">Your name</label>
                             <input type="text" class="form-control" id="rev-name" name="reviewer" required minlength="2">
+                        </div>
+                        <div class="mb-2">
+                            <label for="rev-product" class="form-label">Product</label>
+                            <select class="form-select" id="rev-product" name="productId"></select>
                         </div>
                         <div class="mb-2">
                             <label for="rev-rating" class="form-label">Rating</label>
@@ -427,53 +333,7 @@
 
                 </div>
 
-                <div class="col-lg-8">
-
-                    <article class="card border-0 shadow-sm mb-3">
-                        <div class="card-body">
-                            <div class="d-flex justify-content-between">
-                                <strong>Hira S.</strong>
-                                <span class="stars" aria-label="5 out of 5 stars">★★★★★</span>
-                            </div>
-                            <div class="text-secondary small mb-2">Verified purchase · Burr Coffee Grinder</div>
-                            <p class="mb-0">Quiet, consistent and easy to clean. My pour-overs finally taste the way my favourite cafe makes them.</p>
-                        </div>
-                    </article>
-
-                    <article class="card border-0 shadow-sm mb-3">
-                        <div class="card-body">
-                            <div class="d-flex justify-content-between">
-                                <strong>Omar K.</strong>
-                                <span class="stars" aria-label="5 out of 5 stars">★★★★★</span>
-                            </div>
-                            <div class="text-secondary small mb-2">Verified purchase · Gooseneck Kettle</div>
-                            <p class="mb-0">The pour is steady and the handle stays cool. It heats fast and looks great on the counter.</p>
-                        </div>
-                    </article>
-
-                    <article class="card border-0 shadow-sm mb-3">
-                        <div class="card-body">
-                            <div class="d-flex justify-content-between">
-                                <strong>Sana R.</strong>
-                                <span class="stars" aria-label="4 out of 5 stars">★★★★☆</span>
-                            </div>
-                            <div class="text-secondary small mb-2">Verified purchase · Stoneware Mug Pair</div>
-                            <p class="mb-0">Sturdy and beautifully glazed. A little heavier than I expected, but they keep coffee warm for a long time.</p>
-                        </div>
-                    </article>
-
-                    <article class="card border-0 shadow-sm">
-                        <div class="card-body">
-                            <div class="d-flex justify-content-between">
-                                <strong>Daniyal A.</strong>
-                                <span class="stars" aria-label="5 out of 5 stars">★★★★★</span>
-                            </div>
-                            <div class="text-secondary small mb-2">Verified purchase · Single-Origin Beans</div>
-                            <p class="mb-0">Roasted just days before it arrived. Sweet, fruity, and nothing like supermarket beans.</p>
-                        </div>
-                    </article>
-
-                </div>
+                <div class="col-lg-8" id="review-list"></div>
 
             </div>
 
@@ -490,12 +350,11 @@
             <div class="row g-4">
 
                 <div class="col-lg-8">
-                    <form action="#cart" method="get"><ul class="list-group shadow-sm">
-                    <li class="list-group-item text-center py-5">
+                    <ul class="list-group shadow-sm" id="cart-list"></ul>
+                    <div class="card border-0 shadow-sm text-center py-5" id="cart-empty">
                         <p class="mb-3">Your cart is empty.</p>
-                        <a href="#products" class="btn btn-navy">Browse products</a>
-                    </li>
-                    </ul></form>
+                        <div><a href="#products" class="btn btn-navy">Browse products</a></div>
+                    </div>
                 </div>
 
                 <div class="col-lg-4">
@@ -503,17 +362,17 @@
                         <div class="card-body">
                             <h3 class="h5 mb-3">Order summary</h3>
                             <div class="d-flex justify-content-between mb-2">
-                                <span>Items</span><span>0</span>
+                                <span>Items</span><span id="cart-items">0</span>
                             </div>
                             <div class="d-flex justify-content-between mb-2">
-                                <span>Subtotal</span>$0
+                                <span>Subtotal</span><span class="cart-total">$0</span>
                             </div>
                             <div class="d-flex justify-content-between mb-2">
                                 <span>Shipping</span><span>Free</span>
                             </div>
                             <hr>
                             <div class="d-flex justify-content-between h5 mb-4">
-                                <span>Total</span>$0
+                                <span>Total</span><span class="cart-total">$0</span>
                             </div>
                             <a href="#checkout" class="btn btn-amber btn-lg w-100 mb-2">Go to checkout</a>
                             <a href="#products" class="btn btn-outline-dark w-100">Continue shopping</a>
@@ -538,14 +397,12 @@
                     <div class="card border-0 shadow-sm">
                         <div class="card-body">
                             <h3 class="h5 mb-3">Your order</h3>
-                            <ul class="list-group list-group-flush mb-3">
-                        <li class="list-group-item text-secondary">No items yet</li>
-                            </ul>
+                            <ul class="list-group list-group-flush mb-3" id="checkout-items"></ul>
                             <div class="d-flex justify-content-between mb-2">
                                 <span>Shipping</span><span>Free</span>
                             </div>
                             <div class="d-flex justify-content-between h5 mb-0">
-                                <span>Total</span>$0
+                                <span>Total</span><span class="cart-total">$0</span>
                             </div>
                             <a href="#cart" class="btn btn-link px-0 mt-3">Edit cart</a>
                         </div>
@@ -553,7 +410,7 @@
                 </div>
 
                 <div class="col-lg-7">
-                    <form action="#order-placed" method="get">
+                    <form id="checkout-form">
 
                         <h3 class="h5 mb-3">Contact</h3>
                         <div class="row g-3 mb-4">
@@ -619,7 +476,7 @@
                             <label class="form-check-label" for="co-terms">I agree to the terms and return policy</label>
                         </div>
 
-                        <button type="submit" class="btn btn-amber btn-lg w-100">Place order · $0</button>
+                        <button type="submit" class="btn btn-amber btn-lg w-100" id="place-order">Place order · <span class="cart-total">$0</span></button>
 
                     </form>
                 </div>
@@ -633,7 +490,7 @@
     <footer class="site-footer py-4">
         <div class="container d-flex flex-column flex-sm-row justify-content-between gap-2">
             <span>© 2026 Brew &amp; Bean</span>
-            <span>Built with HTML, CSS &amp; Bootstrap. No JavaScript.</span>
+            <span>Built with HTML, Bootstrap, NestJS &amp; PostgreSQL.</span>
         </div>
     </footer>
 
@@ -643,13 +500,13 @@
             <div class="card-body p-4">
                 <a href="#top" class="btn-close float-end" aria-label="Close"></a>
                 <h2 class="h3 serif fw-bold mb-4">Welcome back</h2>
-                <form action="#signed-in" method="get">
+                <form id="login-form">
                     <div class="form-floating mb-3">
                         <input type="email" class="form-control" id="login-email" name="email" placeholder="you@example.com" autocomplete="email" required>
                         <label for="login-email">Email address</label>
                     </div>
                     <div class="form-floating mb-3">
-                        <input type="password" class="form-control" id="login-password" placeholder="Password" autocomplete="current-password" required>
+                        <input type="password" class="form-control" id="login-password" name="password" placeholder="Password" autocomplete="current-password" required>
                         <label for="login-password">Password</label>
                     </div>
                     <div class="form-check mb-3">
@@ -668,7 +525,7 @@
             <div class="card-body p-4">
                 <a href="#top" class="btn-close float-end" aria-label="Close"></a>
                 <h2 class="h3 serif fw-bold mb-4">Create your account</h2>
-                <form action="#account-created" method="get">
+                <form id="signup-form">
                     <div class="form-floating mb-3">
                         <input type="text" class="form-control" id="signup-name" name="name" placeholder="Full name" autocomplete="name" required minlength="2">
                         <label for="signup-name">Full name</label>
@@ -678,7 +535,7 @@
                         <label for="signup-email">Email address</label>
                     </div>
                     <div class="form-floating mb-1">
-                        <input type="password" class="form-control" id="signup-password" placeholder="Password" autocomplete="new-password" required minlength="8">
+                        <input type="password" class="form-control" id="signup-password" name="password" placeholder="Password" autocomplete="new-password" required minlength="8">
                         <label for="signup-password">Password</label>
                     </div>
                     <div class="form-text mb-3">At least 8 characters.</div>
@@ -697,7 +554,7 @@
         <div class="card shadow-lg mx-auto my-5 overlay-card text-center">
             <div class="card-body p-4">
                 <h2 class="h3 serif fw-bold">You're logged in</h2>
-                <p class="text-secondary">This is a demo, so no account is checked or stored.</p>
+                <p class="text-secondary">Good to see you again.</p>
                 <a href="#products" class="btn btn-navy">Start shopping</a>
             </div>
         </div>
@@ -707,7 +564,7 @@
         <div class="card shadow-lg mx-auto my-5 overlay-card text-center">
             <div class="card-body p-4">
                 <h2 class="h3 serif fw-bold">Account created</h2>
-                <p class="text-secondary">This is a demo, so no account is saved.</p>
+                <p class="text-secondary">Your account is saved and you are logged in.</p>
                 <a href="#products" class="btn btn-navy">Start shopping</a>
             </div>
         </div>
@@ -717,7 +574,7 @@
         <div class="card shadow-lg mx-auto my-5 overlay-card text-center">
             <div class="card-body p-4">
                 <h2 class="h3 serif fw-bold">Thanks for your review</h2>
-                <p class="text-secondary">Reviews are not stored in this demo.</p>
+                <p class="text-secondary">Your review is now live on the store.</p>
                 <a href="#reviews" class="btn btn-navy">Back to reviews</a>
             </div>
         </div>
@@ -727,11 +584,324 @@
         <div class="card shadow-lg mx-auto my-5 overlay-card text-center">
             <div class="card-body p-4">
                 <h2 class="h3 serif fw-bold">Order placed</h2>
-                <p class="text-secondary">Thank you! This is a demo, so nothing was charged or shipped.</p>
+                <p class="text-secondary" id="order-message"></p>
                 <a href="#products" class="btn btn-navy">Keep shopping</a>
             </div>
         </div>
     </div>
+
+    <script>
+        const API = "http://localhost:3000";
+        const CART_KEY = "brew-cart";
+        const SESSION_KEY = "brew-session";
+
+        const $ = (id) => document.getElementById(id);
+        const money = (value) => "$" + Number(value).toFixed(2).replace(/\.00$/, "");
+        const starText = (rating) => "★".repeat(rating) + "☆".repeat(5 - rating);
+
+        let products = [];
+        let reviews = [];
+        let cart = readCart(); // { productId: quantity }
+        let session = JSON.parse(localStorage.getItem(SESSION_KEY) || sessionStorage.getItem(SESSION_KEY) || "null");
+
+        function readCart() {
+            return JSON.parse(localStorage.getItem(CART_KEY) || "{}");
+        }
+
+        // Builds an element. Text is always set as text, so data from the
+        // database can never run as HTML.
+        function el(tag, className = "", content = []) {
+            const node = document.createElement(tag);
+            node.className = className;
+            node.append(...[content].flat());
+            return node;
+        }
+
+        async function api(path, body) {
+            const headers = { "Content-Type": "application/json" };
+            if (session) headers.Authorization = "Bearer " + session.token;
+
+            let response;
+            try {
+                response = await fetch(API + path, body ? { method: "POST", headers, body: JSON.stringify(body) } : {});
+            } catch {
+                throw new Error("Can't reach the server. Is the backend running?");
+            }
+
+            const data = await response.json();
+            if (!response.ok) {
+                if (response.status === 401 && session) {
+                    setSession(null);
+                    throw new Error("Your session has expired. Log in again, or submit once more as a guest.");
+                }
+                throw new Error(data.message || "Something went wrong.");
+            }
+            return data;
+        }
+
+        /* ---------- Session ---------- */
+
+        function setSession(value, remember) {
+            session = value;
+            localStorage.removeItem(SESSION_KEY);
+            sessionStorage.removeItem(SESSION_KEY);
+            if (value) {
+                (remember ? localStorage : sessionStorage).setItem(SESSION_KEY, JSON.stringify(value));
+            }
+            renderSession();
+        }
+
+        function renderSession() {
+            $("nav-guest").hidden = !!session;
+            $("nav-user").hidden = !session;
+            if (session) {
+                $("nav-user-name").textContent = "Hi, " + session.user.name;
+                $("co-name").value ||= session.user.name;
+                $("co-email").value ||= session.user.email;
+            }
+        }
+
+        /* ---------- Products ---------- */
+
+        function starsFor(productId) {
+            const ratings = reviews.filter((r) => r.productId === productId).map((r) => r.rating);
+            if (!ratings.length) return el("p", "text-secondary small mb-2", "No reviews yet");
+
+            const average = ratings.reduce((a, b) => a + b, 0) / ratings.length;
+            const row = el("p", "stars small mb-2", [
+                starText(Math.round(average)) + " ",
+                el("span", "text-secondary", `(${ratings.length})`),
+            ]);
+            row.setAttribute("aria-label", `${average.toFixed(1)} out of 5 stars`);
+            return row;
+        }
+
+        function renderProducts() {
+            $("product-list").replaceChildren(...products.map((product) => {
+                const art = el("div", "product-art", product.emoji || "☕");
+                art.style.background = product.color || "#fde9c9";
+                art.setAttribute("aria-hidden", "true");
+
+                const add = el("button", "btn btn-amber", "Add to cart");
+                add.type = "button";
+                add.onclick = () => {
+                    setQuantity(product.id, (cart[product.id] || 0) + 1);
+                    add.textContent = "Added ✓";
+                    setTimeout(() => (add.textContent = "Add to cart"), 1200);
+                };
+
+                return el("div", "col-sm-6 col-lg-4", el("article", "card h-100 border-0 shadow-sm", [
+                    el("div", "ratio ratio-4x3", art),
+                    el("div", "card-body d-flex flex-column", [
+                        el("h3", "h5 mb-1", product.name),
+                        starsFor(product.id),
+                        el("p", "text-secondary small", product.description || product.category),
+                        el("div", "d-flex justify-content-between align-items-center mt-auto pt-2", [
+                            el("span", "h5 mb-0", money(product.price)),
+                            add,
+                        ]),
+                    ]),
+                ]));
+            }));
+
+            $("rev-product").replaceChildren(
+                new Option("The store in general", ""),
+                ...products.map((p) => new Option(p.name, p.id)),
+            );
+        }
+
+        /* ---------- Reviews ---------- */
+
+        function renderReviews() {
+            const total = reviews.length;
+            const average = total ? reviews.reduce((sum, r) => sum + r.rating, 0) / total : 0;
+
+            $("rev-average").textContent = total ? average.toFixed(1) : "–";
+            $("rev-stars").textContent = starText(Math.round(average));
+            $("rev-stars").setAttribute("aria-label", `${average.toFixed(1)} out of 5 stars`);
+            $("rev-count").textContent = `Based on ${total} review${total === 1 ? "" : "s"}`;
+
+            $("rev-bars").replaceChildren(...[5, 4, 3, 2, 1].map((rating) => {
+                const count = reviews.filter((r) => r.rating === rating).length;
+                const percent = total ? Math.round((count / total) * 100) : 0;
+                const bar = el("div", "progress-bar");
+                bar.style.width = percent + "%";
+                return el("div", "d-flex align-items-center gap-2 mb-1", [
+                    el("span", "", rating + "★"),
+                    el("div", "progress flex-fill", bar),
+                    el("span", "", percent + "%"),
+                ]);
+            }));
+
+            $("review-list").replaceChildren(...reviews.map((r) => {
+                const stars = el("span", "stars", starText(r.rating));
+                stars.setAttribute("aria-label", `${r.rating} out of 5 stars`);
+                return el("article", "card border-0 shadow-sm mb-3", el("div", "card-body", [
+                    el("div", "d-flex justify-content-between", [el("strong", "", r.reviewer), stars]),
+                    el("div", "text-secondary small mb-2", r.product ? r.product.name : "Store review"),
+                    el("p", "mb-0 text-break", r.review),
+                ]));
+            }));
+        }
+
+        /* ---------- Cart ---------- */
+
+        function setQuantity(productId, quantity) {
+            if (quantity > 0) cart[productId] = Math.min(quantity, 99);
+            else delete cart[productId];
+            saveCart();
+        }
+
+        function saveCart() {
+            localStorage.setItem(CART_KEY, JSON.stringify(cart));
+            renderCart();
+        }
+
+        function cartLines() {
+            return products.filter((p) => cart[p.id]).map((product) => ({ product, quantity: cart[product.id] }));
+        }
+
+        function renderCart() {
+            const lines = cartLines();
+            const count = lines.reduce((sum, line) => sum + line.quantity, 0);
+            const total = lines.reduce((sum, line) => sum + Math.round(line.product.price * 100) * line.quantity, 0) / 100;
+
+            document.querySelectorAll(".nav-count").forEach((node) => (node.textContent = count));
+            document.querySelectorAll(".cart-total").forEach((node) => (node.textContent = money(total)));
+            $("cart-items").textContent = count;
+            $("place-order").disabled = !count;
+
+            $("cart-empty").hidden = count > 0;
+            $("cart-list").replaceChildren(...lines.map(({ product, quantity }) => {
+                const thumb = el("div", "thumb p-2", product.emoji || "☕");
+                thumb.style.background = product.color || "#fde9c9";
+                thumb.setAttribute("aria-hidden", "true");
+
+                const input = el("input", "form-control qty");
+                Object.assign(input, { type: "number", min: 1, max: 99, value: quantity });
+                input.setAttribute("aria-label", "Quantity of " + product.name);
+                input.onchange = () => setQuantity(product.id, Math.max(1, Math.floor(Number(input.value)) || 1));
+
+                const remove = el("button", "btn btn-link text-danger px-0", "Remove");
+                remove.type = "button";
+                remove.setAttribute("aria-label", "Remove " + product.name);
+                remove.onclick = () => setQuantity(product.id, 0);
+
+                return el("li", "list-group-item d-flex flex-wrap align-items-center gap-3 py-3", [
+                    thumb,
+                    el("div", "flex-fill", [
+                        el("strong", "d-block", product.name),
+                        el("span", "text-secondary small", money(product.price) + " each"),
+                    ]),
+                    input,
+                    el("strong", "", money(product.price * quantity)),
+                    remove,
+                ]);
+            }));
+
+            $("checkout-items").replaceChildren(...(lines.length
+                ? lines.map(({ product, quantity }) => el("li", "list-group-item corow px-0", [
+                    el("span", "", `${product.name} × ${quantity}`),
+                    el("span", "", money(product.price * quantity)),
+                ]))
+                : [el("li", "list-group-item text-secondary", "No items yet")]));
+        }
+
+        /* ---------- Forms ---------- */
+
+        // Runs `send` with the form's named fields and shows any error in the form.
+        function handleForm(id, send) {
+            const form = $(id);
+            const button = form.querySelector("[type=submit]");
+            const error = el("div", "alert alert-danger py-2 small");
+            error.setAttribute("role", "alert");
+            error.hidden = true;
+            button.before(error);
+
+            form.addEventListener("submit", async (event) => {
+                event.preventDefault();
+                error.hidden = true;
+                button.disabled = true;
+                try {
+                    await send(Object.fromEntries(new FormData(form)));
+                    form.reset();
+                } catch (e) {
+                    error.textContent = e.message;
+                    error.hidden = false;
+                } finally {
+                    button.disabled = false;
+                    renderCart();
+                    renderSession();
+                }
+            });
+        }
+
+        handleForm("login-form", async ({ email, password }) => {
+            setSession(await api("/auth/login", { email, password }), $("login-remember").checked);
+            location.hash = "signed-in";
+        });
+
+        handleForm("signup-form", async ({ name, email, password }) => {
+            setSession(await api("/auth/signup", { name, email, password }), false);
+            location.hash = "account-created";
+        });
+
+        handleForm("review-form", async ({ reviewer, rating, review, productId }) => {
+            await api("/reviews", {
+                reviewer,
+                review,
+                rating: Number(rating),
+                productId: productId ? Number(productId) : undefined,
+            });
+            location.hash = "review-thanks";
+            await loadStore();
+        });
+
+        // The card fields have no name, so they are never part of the request.
+        handleForm("checkout-form", async (customer) => {
+            const items = cartLines().map(({ product, quantity }) => ({ productId: product.id, quantity }));
+            const order = await api("/orders", { ...customer, items });
+            $("order-message").textContent =
+                `Thank you! Order #${order.id} for ${money(order.total)} is saved. This is a demo, so nothing was charged or shipped.`;
+            cart = {};
+            saveCart();
+            location.hash = "order-placed";
+        });
+
+        $("logout").onclick = () => {
+            api("/auth/logout", {}).catch(() => {});
+            setSession(null);
+            $("checkout-form").reset();
+        };
+
+        /* ---------- Start ---------- */
+
+        async function loadStore() {
+            try {
+                [products, reviews] = await Promise.all([api("/products"), api("/reviews")]);
+                $("store-error").hidden = true;
+            } catch (e) {
+                $("store-error").textContent = e.message;
+                $("store-error").hidden = false;
+                return;
+            }
+            renderProducts();
+            renderReviews();
+            renderCart();
+        }
+
+        // Keeps the cart the same in every open tab.
+        window.addEventListener("storage", (event) => {
+            if (event.key === CART_KEY) {
+                cart = readCart();
+                renderCart();
+            }
+        });
+
+        renderSession();
+        renderCart();
+        loadStore();
+    </script>
 
 </body>
 </html>

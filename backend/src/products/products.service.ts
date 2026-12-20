@@ -2,7 +2,6 @@
 import {
   Injectable,
   NotFoundException,
-  OnModuleInit,
 } from '@nestjs/common';
 
 import { InjectRepository } from '@nestjs/typeorm';
@@ -13,29 +12,14 @@ import { CreateProductDto } from './dto/create-product.dto';
 import { UpdateProductDto } from './dto/update-product.dto';
 
 @Injectable()
-export class ProductsService implements OnModuleInit {
+export class ProductsService {
   constructor(
     @InjectRepository(Product)
     private readonly productRepository: Repository<Product>,
   ) {}
 
-  async onModuleInit() {
-    const count = await this.productRepository.count();
-
-    if (count === 0) {
-      const sampleProducts = [
-        { name: 'Cappuccino', price: 450, category: 'Coffee' },
-        { name: 'Latte', price: 500, category: 'Coffee' },
-        { name: 'Chocolate Cake', price: 650, category: 'Dessert' },
-      ];
-
-      await this.productRepository.save(sampleProducts);
-      console.log('Sample products added successfully');
-    }
-  }
-
   findAll() {
-    return this.productRepository.find();
+    return this.productRepository.find({ order: { id: 'ASC' } });
   }
 
   async findOne(id: number) {
