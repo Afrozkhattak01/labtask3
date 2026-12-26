@@ -1,0 +1,18 @@
+server {
+    listen ${PORT};
+    root /usr/share/nginx/html;
+
+    # React Router handles /cart, /admin and the rest in the browser.
+    location / {
+        try_files $uri $uri/ /index.html;
+    }
+
+    # Vite gives built files unique names, so browsers can keep them.
+    location /assets/ {
+        expires 1y;
+        add_header Cache-Control "public, immutable";
+    }
+
+    gzip on;
+    gzip_types text/css application/javascript image/svg+xml;
+}
